@@ -1,0 +1,274 @@
+diff --git a/adverse-events/src/main/resources/application.conf b/adverse-events/src/main/resources/application.conf
+index 657fad6..451c2aa 100644
+--- a/adverse-events/src/main/resources/application.conf
++++ b/adverse-events/src/main/resources/application.conf
+@@ -37,11 +37,13 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_ADVERSE_EVENTS}
+ 
+ spring.main.allow-bean-definition-overriding=true
+ 
+ spring.main.allow-circular-references=false
++spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES}
+ spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES_ADVERSE_EVENTS}
+ 
+ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+@@ -49,11 +51,16 @@ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_ADVERSE_EVENTS}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_ADVERSE_EVENTS}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_ADVERSE_EVENTS}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/applications/src/main/resources/application.conf b/applications/src/main/resources/application.conf
+index 00a3f7b..11e6a85 100644
+--- a/applications/src/main/resources/application.conf
++++ b/applications/src/main/resources/application.conf
+@@ -37,9 +37,11 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_APPLICATIONS}
+ 
+ spring.main.allow-circular-references=false
++spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES}
+ spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES_APPLICATIONS}
+ 
+ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+@@ -47,11 +49,16 @@ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_APPLICATIONS}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_APPLICATIONS}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_APPLICATIONS}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/clinical-trials/src/main/resources/application.conf b/clinical-trials/src/main/resources/application.conf
+index b87394f..2c7baad 100644
+--- a/clinical-trials/src/main/resources/application.conf
++++ b/clinical-trials/src/main/resources/application.conf
+@@ -40,6 +40,7 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_CLINICAL_TRIALS}
+ 
+ spring.main.allow-bean-definition-overriding=true
+@@ -47,11 +48,16 @@ spring.main.allow-bean-definition-overriding=true
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_CLINICAL_TRIALS}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_CLINICAL_TRIALS}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_CLINICAL_TRIALS}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/gateway/src/main/resources/application.conf b/gateway/src/main/resources/application.conf
+index 7a26679..4e91ece 100644
+--- a/gateway/src/main/resources/application.conf
++++ b/gateway/src/main/resources/application.conf
+@@ -20,6 +20,7 @@ server.port=${?MS_SERVER_PORT_GATEWAY}
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_GATEWAY}
+ 
+ ##################################################################
+diff --git a/impurities/src/main/resources/application.conf b/impurities/src/main/resources/application.conf
+index fea1219..254ccde 100644
+--- a/impurities/src/main/resources/application.conf
++++ b/impurities/src/main/resources/application.conf
+@@ -38,11 +38,13 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_IMPURITIES}
+ 
+ spring.main.allow-bean-definition-overriding=true
+ 
+ spring.main.allow-circular-references=false
++spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES}
+ spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES_IMPURITIES}
+ 
+ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+@@ -50,11 +52,16 @@ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_IMPURITIES}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_IMPURITIES}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_IMPURITIES}
+ 
+ gsrs.substance.structures.saltFilePath=${?MS_SALT_PATH_IMPURITIES}
+ 
+diff --git a/invitro-pharmacology/src/main/resources/application.conf b/invitro-pharmacology/src/main/resources/application.conf
+index eddce2c..72c3dda 100644
+--- a/invitro-pharmacology/src/main/resources/application.conf
++++ b/invitro-pharmacology/src/main/resources/application.conf
+@@ -41,11 +41,13 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_INVITRO_PHARMACOLOGY}
+ 
+ pring.main.allow-bean-definition-overriding=true
+ 
+ spring.main.allow-circular-references=false
++spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES}
+ spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES_INVITRO_PHARMACOLOGY}
+ 
+ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+@@ -53,11 +55,16 @@ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_INVITRO_PHARMACOLOGY}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_INVITRO_PHARMACOLOGY}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_INVITRO_PHARMACOLOGY}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/products/src/main/resources/application.conf b/products/src/main/resources/application.conf
+index f8290d2..35efad5 100644
+--- a/products/src/main/resources/application.conf
++++ b/products/src/main/resources/application.conf
+@@ -40,11 +40,13 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_PRODUCTS}
+ 
+ spring.main.allow-bean-definition-overriding=true
+ 
+ spring.main.allow-circular-references=false
++spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES}
+ spring.main.allow-circular-references=${?MS_ALLOW_CIRCULAR_REFERENCES_PRODUCTS}
+ 
+ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+@@ -53,11 +55,16 @@ spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_PRODUCTS}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_PRODUCTS}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_PRODUCTS}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/ssg4m/src/main/resources/application.conf b/ssg4m/src/main/resources/application.conf
+index 57abb4f..f2585c4 100644
+--- a/ssg4m/src/main/resources/application.conf
++++ b/ssg4m/src/main/resources/application.conf
+@@ -37,6 +37,7 @@ gsrs.substances.molwitch.enabled=false
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_SSG4M}
+ 
+ spring.main.allow-bean-definition-overriding=true
+@@ -44,11 +45,16 @@ spring.main.allow-bean-definition-overriding=true
+ # export path, has a default value for each microservice, but can be overridden.
+ # in practice, it should be the same disk location at the substances export path.
+ # it might make sense to use ${IX_HOME_SUBSTANCES}/exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_SSG4M}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_SSG4M}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_SSG4M}
+ 
+ ##################################################################
+ # SPRING BOOT ACTUATOR SETTINGS FOR MICROSERVICE HEALTH CHECKS  ##
+diff --git a/substances/src/main/resources/application.conf b/substances/src/main/resources/application.conf
+index 0449271..335aaae 100644
+--- a/substances/src/main/resources/application.conf
++++ b/substances/src/main/resources/application.conf
+@@ -37,12 +37,14 @@ gsrs.substances.molwitch.enabled=true
+ # PUT YOUR SOME SERVICE SPECIFIC ADDITIONS HERE
+ 
+ debug=false
++debug=${?DEBUG}
+ debug=${?DEBUG_SUBSTANCES}
+ 
+ spring.main.allow-bean-definition-overriding=true
+ 
+ # export path
+ ix.ginas.export.path=./exports
++ix.ginas.export.path=${?MS_EXPORT_PATH}
+ ix.ginas.export.path=${?MS_EXPORT_PATH_SUBSTANCES}
+ 
+ # download path
+@@ -52,7 +54,11 @@ gsrs.substance.structures.saltFilePath=${?MS_SALT_PATH_SUBSTANCES}
+ 
+ # maximum file upload size
+ spring.servlet.multipart.max-file-size=512MB
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-file-size=${?MS_UPLOAD_MAX_FILE_SIZE_SUBSTANCES}
+ spring.servlet.multipart.max-request-size=512MB
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE}
++spring.servlet.multipart.max-request-size=${?MS_UPLOAD_MAX_FILE_SIZE_SUBSTANCES}
+ 
+ # For jchem3
+ # ix.structure-hasher = "ix.core.chem.LychiStructureHasher"

@@ -1,0 +1,31 @@
+diff --git a/substances/pom.xml b/substances/pom.xml
+index 757411f2..1cb8fc5e 100644
+--- a/substances/pom.xml
++++ b/substances/pom.xml
+@@ -231,11 +231,21 @@
+         </dependency>
+ 
+ <!-- end JACKSON libs to refactor -->
+-		<dependency>
+-			<groupId>commons-io</groupId>
+-			<artifactId>commons-io</artifactId>
+-			<version>2.14.0</version>
+-		</dependency>
++        <dependency>
++            <groupId>commons-io</groupId>
++            <artifactId>commons-io</artifactId>
++            <version>2.18.0</version>
++        </dependency>
++        <dependency>
++            <groupId>com.sun.activation</groupId>
++            <artifactId>jakarta.activation</artifactId>
++            <version>2.0.1</version>
++        </dependency>
++        <dependency>
++            <groupId>com.sun.mail</groupId>
++            <artifactId>jakarta.mail</artifactId>
++            <version>2.0.1</version>
++        </dependency>
+     </dependencies>
+     <dependencyManagement>
+         <dependencies>

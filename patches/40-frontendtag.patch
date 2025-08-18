@@ -1,0 +1,13 @@
+diff --git a/frontend/pom.xml b/frontend/pom.xml
+index af6528c..0d61986 100644
+--- a/frontend/pom.xml
++++ b/frontend/pom.xml
+@@ -10,7 +10,7 @@
+     </parent>
+     <groupId>gov.nih.ncats</groupId>
+     <artifactId>frontend</artifactId>
+-    <version>3.1.2-SNAPSHOT</version>
++    <version>3.1.2</version>
+     <name>frontend</name>
+     <description>GSRS 3 frontend</description>
+     <properties>

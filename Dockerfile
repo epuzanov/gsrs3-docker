@@ -1,7 +1,7 @@
 FROM maven:3-jdk-11 as build
     ENV MAVEN_CONFIG=
     ENV CATALINA_HOME=/usr/local/tomcat
-    ARG GSRS_TAG=master
+    ARG GSRS_TAG=GSRSv3.1.2PUB
     ARG GSRS_REPO=gsrs3-main-deployment
     ARG GSRS_URL=http://github.com/ncats
     ARG LOCAL_REPOS=/local
@@ -31,22 +31,19 @@ FROM maven:3-jdk-11 as build
         cd /src/${GSRS_REPO} && \
         for module in `ls -1` ; do \
             [ ! -d ${module} ] && continue ; \
-            echo "./mvnw clean -U package \\" > ${module}/build.sh && \
+            [ -f installExtraJars.sh ] && sh ./installExtraJars.sh ; \
+            echo "mvn clean -U package -DskipTests \\" > ${module}/build.sh && \
             chmod 755 ${module}/build.sh ; done && \
-        [ -z "${FRONTEND_BUILD_ARGS}" ] && [ "master" = "${GSRS_TAG}" ] && echo "-Dfrontend.tag=development_3.0 -Dwithout.visualizer \\" >> frontend/build.sh ; \
-        [ -z "${FRONTEND_BUILD_ARGS}" ] && [ ! "master" = "${GSRS_TAG}" ] && echo "-Dfrontend.tag=${GSRS_TAG} -Dwithout.visualizer \\" >> frontend/build.sh ; \
-        [ ! -z "${FRONTEND_BUILD_ARGS}" ] && echo "${FRONTEND_BUILD_ARGS} \\" >> frontend/build.sh ; \
-        [ -d /src${LOCAL_REPOS}/frontend-bin ] && echo "-Dnode.disable -Dfrontend.repo=file:///src${LOCAL_REPOS}/frontend-bin" >> frontend/build.sh ; \
-        echo "-DskipTests" >> frontend/build.sh && \
-        cd substances && \
-        sh ./installExtraJars.sh && \
-        ./mvnw dependency:resolve && exit 0 ; \
+        [ -z "${FRONTEND_BUILD_ARGS}" ] && [ "master" = "${GSRS_TAG}" ] && echo "-Dfrontend.tag=development_3.0 -Dwithout.visualizer \\" >> frontend/build.sh && \
+        [ -z "${FRONTEND_BUILD_ARGS}" ] && [ ! "master" = "${GSRS_TAG}" ] && echo "-Dfrontend.tag=${GSRS_TAG} -Dwithout.visualizer \\" >> frontend/build.sh && \
+        [ ! -z "${FRONTEND_BUILD_ARGS}" ] && echo "${FRONTEND_BUILD_ARGS} \\" >> frontend/build.sh && \
+        [ -d /src${LOCAL_REPOS}/frontend-bin ] && \
+        echo "-Dnode.disable -Dfrontend.repo=file:///src${LOCAL_REPOS}/frontend-bin" >> frontend/build.sh ; \
+        cd substances && ./installExtraJars.sh ; mvn dependency:resolve && exit 0 ; \
         mkdir -p /src${LOCAL_REPOS} && \
         cd /src${LOCAL_REPOS} && \
         for repo in ${STARTER_MODULES} ; do \
             [ ! -d ${repo%:*} ] && git clone --recursive --depth=1 --branch ${repo#*:} ${GSRS_URL}/${repo%:*}.git ; \
-            [ -d ${repo%:*} ] && echo "./mvnw clean -U package -DskipTests \\" > ${repo%:*}/build.sh ; \
-            [ -d ${repo%:*} ] && chmod 755 ${repo%:*}/build.sh ; \
         done && cd ..
 
     # Build starter modules from source if needed
@@ -54,8 +51,10 @@ FROM maven:3-jdk-11 as build
         cd /src${LOCAL_REPOS} && \
         for repo in ${STARTER_MODULES} ; do \
             cd ${repo%:*} && \
+            [ -f installExtraJars.sh ] && sed -i "s/\.\/mvnw/mvn/" installExtraJars.sh ; \
             [ -f installExtraJars.sh ] && sh ./installExtraJars.sh ; \
-            sh ./mvnw clean -U install -DskipTests && cd .. ; \
+            mvn clean -U install -DskipTests ; \
+            cd .. ; \
         done && cd ..
 
     # Apply patches if needed
@@ -71,7 +70,7 @@ FROM maven:3-jdk-11 as build
         for module in `ls -1` ; do \
             [ ! -f ${module}/mvnw ] && continue ; \
             cd ${module} && \
-            [ -f installExtraJars.sh ] && sh ./installExtraJars.sh ; \
+            rm -rf ./src/main/resources/${module}-env.conf && \
             sh ./build.sh && \
             unzip ./target/${module}.war.original -d ${CATALINA_HOME}/webapps/${module} && \
             mkdir -p ${CATALINA_HOME}/work/Catalina/localhost/${module} && \
@@ -89,7 +88,9 @@ FROM maven:3-jdk-11 as build
             for file in `ls -1 ${context}/WEB-INF/lib` ; do \
                 [ ! -f substances/WEB-INF/lib/${file} ] && continue ; \
                 rm ${context}/WEB-INF/lib/${file} && \
-                ln -s ../../../substances/WEB-INF/lib/${file} ${context}/WEB-INF/lib/${file} ; done ; done
+                ln -s ../../../substances/WEB-INF/lib/${file} ${context}/WEB-INF/lib/${file} ; \
+            done ; \
+        done
 
 FROM tomcat:9-jre11
     ENV CATALINA_HOME=/usr/local/tomcat
