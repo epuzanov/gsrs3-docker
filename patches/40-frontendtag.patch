@@ -1,5 +1,5 @@
 diff --git a/frontend/pom.xml b/frontend/pom.xml
-index af6528c..0d61986 100644
+index af6528c..33b6240 100644
 --- a/frontend/pom.xml
 +++ b/frontend/pom.xml
 @@ -10,7 +10,7 @@
@@ -11,3 +11,13 @@ index af6528c..0d61986 100644
      <name>frontend</name>
      <description>GSRS 3 frontend</description>
      <properties>
+@@ -243,7 +243,8 @@
+                             <skip>${without.static}</skip>
+                             <target>
+                                 <copy todir="${project.build.directory}/classes/static"><fileset dir="${project.build.directory}/GSRSFrontend/dist/browser"/></copy>
+-                                <replaceregexp file="${project.build.directory}/classes/static/assets/data/config.json" match="version&quot;: &quot;[^&quot;]*" replace="apiBaseUrl&quot;: &quot;/&quot;,&#xA;  &quot;version&quot;: &quot;${project.version}"/>
++                                <replaceregexp file="${project.build.directory}/classes/static/assets/data/config.json" match="version&quot;: &quot;[^&quot;]*" replace="version&quot;: &quot;${project.version}"/>
++                                <replaceregexp file="${project.build.directory}/classes/static/assets/data/config.json" match="http:..localhost:8081" replace="" flags="g"/>
+                             </target>
+                         </configuration>
+                         <goals>
