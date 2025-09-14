@@ -1,4 +1,4 @@
-FROM maven:3-jdk-11 as build
+FROM maven:3-openjdk-17-slim as build
     ENV MAVEN_CONFIG=
     ENV CATALINA_HOME=/usr/local/tomcat
     ARG GSRS_TAG=GSRSv3.1.2PUB
@@ -21,6 +21,8 @@ FROM maven:3-jdk-11 as build
     "
 
     COPY . /src/${GSRS_REPO}
+
+    RUN apt-get update && apt-get install -y --no-install-recommends git patch unzip && apt-get clean -y && rm -rf /var/lib/apt/lists/*
 
     # Download and prepare Source
     RUN [ -d /src/${GSRS_REPO}${LOCAL_REPOS} ] && mv /src/${GSRS_REPO}${LOCAL_REPOS} /src${LOCAL_REPOS} ; \
@@ -60,7 +62,6 @@ FROM maven:3-jdk-11 as build
     # Apply patches if needed
     RUN [ ! -d /src/patches ] && exit 0 ; \
         cd /src/${GSRS_REPO} && \
-        apt-get update && apt-get install -y --no-install-recommends patch && \
         find /src/patches -type f -name '*.patch' -print0 -exec patch -p1 -i {} \;
 
     # Compile and deploy modules
@@ -92,7 +93,7 @@ FROM maven:3-jdk-11 as build
             done ; \
         done
 
-FROM tomcat:9-jre11
+FROM tomcat:9-jre17
     ENV CATALINA_HOME=/usr/local/tomcat
     ENV API_BASE_PATH=/ginas/app
     RUN rm -rf ${CATALINA_HOME}/temp && \

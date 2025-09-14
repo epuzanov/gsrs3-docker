@@ -1,0 +1,143 @@
+diff --git a/adverse-events/pom.xml b/adverse-events/pom.xml
+index 5ccf0ac..22a6fc6 100644
+--- a/adverse-events/pom.xml
++++ b/adverse-events/pom.xml
+@@ -14,7 +14,7 @@
+     <name>adverse-events</name>
+     <description>GSRS Adverse Events Microservices Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/applications/pom.xml b/applications/pom.xml
+index 2611074..a10dcc2 100644
+--- a/applications/pom.xml
++++ b/applications/pom.xml
+@@ -14,7 +14,7 @@
+     <name>applications</name>
+     <description>GSRS Application Microservices Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/clinical-trials/pom.xml b/clinical-trials/pom.xml
+index 4f12f6d..44bd3ce 100644
+--- a/clinical-trials/pom.xml
++++ b/clinical-trials/pom.xml
+@@ -14,7 +14,7 @@
+     <name>clinical-trials</name>
+     <description>GSRS Clinical Trials Microservice Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <maven.compiler.target>8</maven.compiler.target>
+         <maven.compiler.source>8</maven.compiler.source>
+         <with.packaging>war</with.packaging>
+diff --git a/deployment-extras/pom.xml b/deployment-extras/pom.xml
+index 7112e6a..9369c07 100644
+--- a/deployment-extras/pom.xml
++++ b/deployment-extras/pom.xml
+@@ -14,7 +14,7 @@
+     <name>deployment-extras</name>
+     <description>Deployment specific resources</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/frontend/pom.xml b/frontend/pom.xml
+index af6528c..ff2e9c2 100644
+--- a/frontend/pom.xml
++++ b/frontend/pom.xml
+@@ -14,7 +14,7 @@
+     <name>frontend</name>
+     <description>GSRS 3 frontend</description>
+     <properties>
+-        <java.version>1.8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/gateway/pom.xml b/gateway/pom.xml
+index 035c182..9bd420f 100644
+--- a/gateway/pom.xml
++++ b/gateway/pom.xml
+@@ -15,7 +15,7 @@
+     <description>GSRS 3 gateway</description>
+ 
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/impurities/pom.xml b/impurities/pom.xml
+index 56da137..bcc72b3 100644
+--- a/impurities/pom.xml
++++ b/impurities/pom.xml
+@@ -15,7 +15,7 @@
+     <name>impurities</name>
+     <description>GSRS Impurities Microservies Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/invitro-pharmacology/pom.xml b/invitro-pharmacology/pom.xml
+index bac63b8..e575529 100644
+--- a/invitro-pharmacology/pom.xml
++++ b/invitro-pharmacology/pom.xml
+@@ -15,7 +15,7 @@
+     <name>In-vitro Pharmacology</name>
+     <description>GSRS In-vitro Pharmacology Microservice Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/products/pom.xml b/products/pom.xml
+index 256291f..b1145c7 100644
+--- a/products/pom.xml
++++ b/products/pom.xml
+@@ -15,7 +15,7 @@
+     <name>products</name>
+     <description>GSRS Product Microservies Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/ssg4m/pom.xml b/ssg4m/pom.xml
+index 46b299a..1b2729f 100644
+--- a/ssg4m/pom.xml
++++ b/ssg4m/pom.xml
+@@ -15,7 +15,7 @@
+     <name>ssg4m</name>
+     <description>GSRS Specified Substance Group 4 Manufacturing Microservices Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
+diff --git a/substances/pom.xml b/substances/pom.xml
+index d9f7be5..41f0af6 100644
+--- a/substances/pom.xml
++++ b/substances/pom.xml
+@@ -15,7 +15,7 @@
+     <name>substances</name>
+     <description>Demo project for Spring Boot</description>
+     <properties>
+-        <java.version>8</java.version>
++        <java.version>17</java.version>
+         <with.packaging>war</with.packaging>
+         <with.fork>true</with.fork>
+         <spring-cloud.version>2021.0.8</spring-cloud.version>
