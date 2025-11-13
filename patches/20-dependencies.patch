@@ -2,7 +2,7 @@ diff --git a/substances/pom.xml b/substances/pom.xml
 index 757411f2..1cb8fc5e 100644
 --- a/substances/pom.xml
 +++ b/substances/pom.xml
-@@ -231,11 +231,16 @@
+@@ -231,11 +231,21 @@
          </dependency>
  
  <!-- end JACKSON libs to refactor -->
@@ -20,6 +20,11 @@ index 757411f2..1cb8fc5e 100644
 +            <groupId>com.sun.mail</groupId>
 +            <artifactId>jakarta.mail</artifactId>
 +            <version>2.0.1</version>
++        </dependency>
++        <dependency>
++            <groupId>org.apache.commons</groupId>
++            <artifactId>commons-lang3</artifactId>
++            <version>3.18.0</version>
 +        </dependency>
      </dependencies>
      <dependencyManagement>
